@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <style>
+    /* Hero background gradient */
+    .gradient-bg {
+      background: linear-gradient(270deg, #001f3f, #003366, #005f99);
+      background-size: 600% 600%;
+      animation: gradientShift 20s ease infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating text */
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Particles background */
+    #particles-js {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 20;
+    }
+
+    /* Floating SVG design icons */
+    .floating-icon {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      opacity: 0.6;
+      animation: floatIcon 12s ease-in-out infinite;
+    }
+
+    @keyframes floatIcon {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-40px) rotate(15deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans scroll-smooth">
+
+<!-- ==== Navbar ==== -->
+<header class="fixed w-full top-0 bg-[#001f3f] dark:bg-gray-950 shadow z-50">
+  <nav class="max-w-6xl mx-auto flex justify-between items-center p-4 text-white">
+    <h1 class="text-2xl font-bold text-white">Aryan Baria</h1>
+    <ul class="flex space-x-6">
+      <li><a href="#about" class="px-3 py-1 rounded hover:bg-pink-500 transition">About</a></li>
+      <li><a href="#photoshop" class="px-3 py-1 rounded hover:bg-pink-500 transition">Photoshop</a></li>
+      <li><a href="#illustrator" class="px-3 py-1 rounded hover:bg-pink-500 transition">Illustrator</a></li>
+      <li><a href="#contact" class="px-3 py-1 rounded hover:bg-pink-500 transition">Contact</a></li>
+    </ul>
+    <!-- Dark Mode Toggle Button -->
+    <button id="theme-toggle" class="ml-6 px-3 py-1 rounded bg-white text-[#001f3f] dark:bg-gray-700 dark:text-white transition">
+      🌙
+    </button>
+  </nav>
+</header>
+
+<!-- ==== Hero Section ==== -->
+<section class="h-screen flex flex-col justify-center items-center text-center gradient-bg text-white relative overflow-hidden">
+  <!-- Particles Background -->
+  <div id="particles-js"></div>
+
+  <!-- Floating Design Icons -->
+  <svg class="floating-icon" style="top:20%; left:15%;" fill="#ff69b4" viewBox="0 0 24 24"><path d="M12 2l4 8h-8l4-8zm0 20c-4.42 0-8-3.58-8-8h2c0 3.31 2.69 6 6 6s6-2.69 6-6h2c0 4.42-3.58 8-8 8z"/></svg>
+  <svg class="floating-icon" style="top:40%; left:70%;" fill="#00cfff" viewBox="0 0 24 24"><path d="M12 4.5c-4.14 0-7.5 3.36-7.5 7.5s3.36 7.5 7.5 7.5 7.5-3.36 7.5-7.5-3.36-7.5-7.5-7.5zm0-2c5.25 0 9.5 4.25 9.5 9.5s-4.25 9.5-9.5 9.5-9.5-4.25-9.5-9.5 4.25-9.5 9.5-9.5z"/></svg>
+  <svg class="floating-icon" style="top:65%; left:25%;" fill="#ffd700" viewBox="0 0 24 24"><path d="M12 2l1.45 4.72h4.95l-4 2.91 1.5 4.63-3.9-2.84-3.9 2.84 1.5-4.63-4-2.91h4.95z"/></svg>
+  <svg class="floating-icon" style="top:75%; left:80%;" fill="#32cd32" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75l11.06-11.06-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 000-1.42l-2.34-2.34a1.003 1.003 0 00-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/></svg>
+
+  <!-- Hero Content -->
+  <div class="hero-content">
+    <h1 class="text-5xl font-bold mb-4 floating">Hi, I'm Aryan</h1>
+    <p class="text-lg mb-6"><span id="typed-text"></span></p>
+    
+    <!-- Button -->
+    <a href="#portfolio" class="px-6 py-3 bg-white text-[#001f3f] font-semibold rounded-full shadow hover:scale-110 transform transition">
+      🚀 See My Work
+    </a>
+
+    <!-- Social Icons -->
+    <div class="flex space-x-6 mt-6">
+      <a href="#" class="text-white hover:text-pink-400 text-2xl transition transform hover:scale-125"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="text-white hover:text-blue-400 text-2xl transition transform hover:scale-125"><i class="fab fa-linkedin"></i></a>
+      <a href="#" class="text-white hover:text-gray-300 text-2xl transition transform hover:scale-125"><i class="fab fa-github"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==== About Section ==== -->
+<section id="about" class="py-20 px-6 max-w-4xl mx-auto text-center">
+  <h2 class="text-3xl font-bold mb-6 relative inline-block">
+    About Me
+    <span class="absolute left-0 bottom-0 w-full h-1 bg-gradient-to-r from-pink-500 to-orange-500 animate-pulse"></span>
+  </h2>
+  <p class="text-lg leading-relaxed text-gray-600 dark:text-gray-300">
+    I’m a passionate graphic designer who loves to turn ideas into visuals. 
+    Skilled in Photoshop, Illustrator, and I create designs that connect with people and leave a lasting impression.
+  </p>
+</section>
+
+<!-- ==== Photoshop Section ==== -->
+<section id="photoshop" class="py-20 px-6 bg-gray-50 dark:bg-gray-900">
+  <h2 class="text-3xl font-bold mb-12 text-center relative inline-block">
+    Photoshop
+    <span class="absolute left-0 bottom-0 w-full h-1 bg-gradient-to-r from-pink-500 to-purple-500 animate-pulse"></span>
+  </h2>
+
+  <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+    <!-- Before / After Hover Card -->
+    <div class="relative group rounded-2xl overflow-hidden shadow-lg">
+      <img src="BEFORE.jpg" alt="Before Edit" class="w-full transition-opacity duration-700 group-hover:opacity-0">
+      <img src="AFTER.jpg" alt="After Edit" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700 group-hover:opacity-100">
+      <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white text-center py-2">
+        Portrait Retouch
+      </div>
+    </div>
+
+    <!-- Text Effect Bird -->
+    <div class="relative group rounded-2xl overflow-hidden shadow-lg">
+      <img src="BIRD.jpg" alt="Bird Typography" class="w-full transition-transform duration-700 group-hover:scale-110">
+      <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white font-bold text-xl transition">
+        Photoshop Typography Effect
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==== Illustrator Section ==== -->
+<section id="illustrator" class="py-20 px-6 bg-gray-100 dark:bg-gray-800">
+  <h2 class="text-3xl font-bold mb-12 text-center relative inline-block">
+    Illustrator
+    <span class="absolute left-0 bottom-0 w-full h-1 bg-gradient-to-r from-green-500 to-yellow-500 animate-pulse"></span>
+  </h2>
+
+  <div class="grid md:grid-cols-1 gap-8 max-w-4xl mx-auto">
+    <!-- Illustrator Hover Card -->
+    <div class="relative group rounded-2xl overflow-hidden shadow-lg">
+      <img src="SOCIAL.jpg" alt="Illustrator Design" 
+           class="w-full transition-transform duration-700 group-hover:scale-110">
+      <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white font-bold text-xl transition">
+        Fashion Agency Poster ✨
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==== Contact Section ==== -->
+<section id="contact" class="py-20 px-6 text-center bg-[#001f3f] dark:bg-gray-950 text-white">
+  <h2 class="text-3xl font-bold mb-6">Contact Me</h2>
+  <p class="mb-6">Let’s work together on your next project!</p>
+
+  <div class="max-w-lg mx-auto bg-white/10 backdrop-blur-md p-6 rounded-2xl shadow-lg">
+    <form class="space-y-4">
+      <input type="text" placeholder="Your Name" class="w-full px-4 py-2 rounded-lg text-black" required>
+      <input type="email" placeholder="Your Email" class="w-full px-4 py-2 rounded-lg text-black" required>
+      <textarea placeholder="Your Message" class="w-full px-4 py-2 rounded-lg text-black" rows="4"></textarea>
+      <button type="submit" class="w-full py-2 bg-pink-500 hover:bg-pink-600 rounded-lg font-bold">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- ==== Footer ==== -->
+<footer class="bg-black dark:bg-gray-950 py-6 text-center text-gray-400">
+  © 2025 Aryan | Designed with ❤️
+</footer>
+
+<!-- ==== Scripts ==== -->
+<script>
+  // Scroll Reveal
+  ScrollReveal().reveal('h1, h2, h3, p, img, a, form, .bg-white', {
+    distance: '40px',
+    duration: 1200,
+    easing: 'ease-in-out',
+    origin: 'bottom',
+    interval: 100
+  });
+
+  // Typed.js animation
+  var typed = new Typed("#typed-text", {
+    strings: ["Graphic Designer"],
+    typeSpeed: 70,
+    backSpeed: 50,
+    backDelay: 1500,
+    loop: true
+  });
+
+  // Dark Mode Toggle
+  const toggleBtn = document.getElementById("theme-toggle");
+  const html = document.documentElement;
+
+  toggleBtn.addEventListener("click", () => {
+    html.classList.toggle("dark");
+    toggleBtn.textContent = html.classList.contains("dark") ? "☀️" : "🌙";
+  });
+
+  // Particles.js config
+  particlesJS("particles-js", {
+    "particles": {
+      "number": { "value": 60 },
+      "color": { "value": ["#ffffff", "#ff69b4", "#00cfff", "#ffd700"] },
+      "shape": { "type": "circle" },
+      "opacity": { "value": 0.5 },
+      "size": { "value": 3 },
+      "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.3, "width": 1 },
+      "move": { "enable": true, "speed": 1.8 }
+    },
+    "interactivity": {
+      "events": {
+        "onhover": { "enable": true, "mode": "grab" },
+        "onclick": { "enable": true, "mode": "push" }
+      },
+      "modes": {
+        "grab": { "distance": 140, "line_linked": { "opacity": 0.6 } },
+        "push": { "particles_nb": 3 }
+      }
+    },
+    "retina_detect": true
+  });
+</script>
+
+<!-- FontAwesome for social icons -->
+<script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+
+</body>
+</html>
